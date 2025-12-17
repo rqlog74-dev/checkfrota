@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist Veiculos - RQ</title>
+    <style>
+        :root { --primary: #149204; --text: #333; }
+        body { font-family: sans-serif; background-color: #e9ecef; padding: 15px; color: var(--text); }
+        .container { background: white; padding: 20px; border-radius: 12px; max-width: 500px; margin: auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { color: var(--primary); text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 10px; }
+        h3 { font-size: 1rem; color: #666; background: #eee; padding: 8px; border-radius: 4px; margin-top: 20px; }
+        .campo { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.9rem; }
+        select, input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; box-sizing: border-box; }
+        .grid-dimensoes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+        button { width: 100%; padding: 15px; background-color: #28a745; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 20px; }
+        button:disabled { background-color: #6c757d; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Checklist Frota - RQ</h2>
+
+    <div class="campo">
+        <label>Nome do Veículo</label>
+        <select id="veiculo">
+            <option value="">Selecione...</option>
+            <option>ABENÇOADO</option><option>ABU</option><option>ACQUA MAN</option><option>ALI BABA</option><option>ATCHIM</option><option>ATOM</option><option>AZULAO</option><option>BIRICUTICO</option><option>BLAU BLAU</option><option>BRUCUTU</option><option>BUSCAPÉ</option><option>CANARINHO</option><option>CAP. AMERICA</option><option>CAPELETI</option><option>CARA VIRADA</option><option>CARCARA</option><option>CEBOLINHA</option><option>CENTAURO</option><option>CHAPOLIN</option><option>CHICO BENTO</option><option>CHUPETINHA</option><option>CONAN</option><option>CORAGEM</option><option>CORINGA</option><option>COYOTE</option><option>CUCA</option><option>CURUPIRA</option><option>DENGOSO</option><option>DEXTER</option><option>DINO</option><option>DOCINHO</option><option>DONALD</option><option>DUNGA</option><option>EVEREST</option><option>FAISCA</option><option>FELICIA</option><option>FELIZ</option><option>FERA</option><option>FRAJOLA</option><option>FRANKSTEIN</option><option>FROZEN</option><option>FUMAÇA</option><option>GALO DOIDO</option><option>GARRINCHA</option><option>GASPARZINHO</option><option>GLADIADOR</option><option>GROOT</option><option>HAPPY FEET</option><option>ICEBERG</option><option>IRON MAN</option><option>JERRY</option><option>JUJUBA</option><option>KABUP</option><option>LIGEIRINHO</option><option>MAGNETO</option><option>MAMUTE</option><option>MICKEY</option><option>MINOTAURO</option><option>MOANA</option><option>MUFASA</option><option>MUTLEY</option><option>NETUNO</option><option>NHOQUE</option><option>PANTERA</option><option>PAO DOCE</option><option>PAPA LEGUAS</option><option>PATETA</option><option>PENELOPE</option><option>PATOLINO</option><option>PELÉ</option><option>PEPE LEGAL</option><option>PEPPA PIG</option><option>PERNALONGA</option><option>PETER PAN</option><option>PICA PAU</option><option>PICOLE</option><option>PIKACHU</option><option>PINGUIM</option><option>POKEMON</option><option>POLAR</option><option>POPEYE</option><option>PUMBA</option><option>R. DINAMITE</option><option>RAPADURA</option><option>RILDO 1</option><option>RILDO 2</option><option>RIVELINO</option><option>ROCAMBOLE</option><option>ROCKET ICE</option><option>SACI</option><option>SCRAT</option><option>SHAZAN</option><option>SID</option><option>SONIC</option><option>TARTARUGA</option><option>TERMINATOR</option><option>TIMÃO</option><option>TOCHA</option><option>TOM</option><option>TROVAO</option><option>TUROLA</option><option>VENTANIA</option><option>VISÃO</option><option>WOLVERINE</option><option>ZÉ COLMEIA</option><option>ZICO</option><option>WOODY</option><option>CHUP CHUP</option><option>SENNA</option><option>VAPT VUPT</option><option>TRICOLOR</option><option>OLIVEIRA</option><option>BIDU</option><option>CEREBRO</option><option>STITCH</option>
+        </select>
+    </div>
+
+    <h3>Dimensões Externas (m)</h3>
+    <div class="grid-dimensoes">
+        <div class="campo"><label>Larg.</label><input type="number" step="0.01" id="ext_larg"></div>
+        <div class="campo"><label>Comp.</label><input type="number" step="0.01" id="ext_comp"></div>
+        <div class="campo"><label>Alt.</label><input type="number" step="0.01" id="ext_alt"></div>
+    </div>
+
+    <h3>Dimensões Internas (m)</h3>
+    <div class="grid-dimensoes">
+        <div class="campo"><label>Larg.</label><input type="number" step="0.01" id="int_larg"></div>
+        <div class="campo"><label>Comp.</label><input type="number" step="0.01" id="int_comp"></div>
+        <div class="campo"><label>Alt.</label><input type="number" step="0.01" id="int_alt"></div>
+    </div>
+
+    <h3>Especificações</h3>
+    <div class="campo">
+        <label>Assoalho</label>
+        <select id="assoalho">
+            <option>Canaletado</option><option>Chapa Alumínio</option><option>Ferro</option><option>Madeira</option>
+        </select>
+    </div>
+
+    <div class="campo">
+        <label>Tipo de Baú</label>
+        <select id="tipo_bau">
+            <option>Alumínio</option><option>Isolado</option>
+        </select>
+    </div>
+
+    <div class="campo">
+        <label>Isolamento</label>
+        <select id="isolamento">
+            <option>Total</option><option>8pp</option><option>6pp</option><option>4pp</option><option>2pp</option><option>Sem isolamento</option>
+        </select>
+    </div>
+
+    <div class="campo">
+        <label>Possui Máquina Térmica?</label>
+        <select id="maquina">
+            <option>Sim</option><option>Não</option>
+        </select>
+    </div>
+
+    <div class="campo">
+        <label>Acoplado Elétrico?</label>
+        <select id="acoplado">
+            <option>Sim</option><option>Não</option>
+        </select>
+    </div>
+
+    <div class="campo">
+        <label>Tensão (V)</label>
+        <select id="tensao">
+            <option>N/A</option><option>220 TRIFÁSICO</option><option>380 TRIFÁSICO</option>
+        </select>
+    </div>
+
+    <div class="campo">
+        <label>Modelo</label>
+        <input type="text" id="modelo">
+    </div>
+
+    <button id="btnEnviar" onclick="finalizar()">Finalizar Registro</button>
+</div>
+
+<script>
+    async function finalizar() {
+        // --- COLOQUE O SEU URL DO GOOGLE SCRIPT ENTRE AS ASPAS ABAIXO ---
+        const urlScript = "https://script.google.com/macros/s/AKfycbwW72--i08rqf5sD2ywiLabbmA41hE3H6TK69TeKKBpUhVIdwBtzFODoD8lqxtNeycb/exec"; 
+        
+        const btn = document.getElementById("btnEnviar");
+        const veiculo = document.getElementById('veiculo').value;
+
+        if(!veiculo) {
+            alert("Selecione o veículo!");
+            return;
+        }
+
+        btn.disabled = true;6
+        btn.innerText = "Enviando Dados...";
+
+        const dados = {
+            veiculo: veiculo,
+            ext_larg: document.getElementById('ext_larg').value,
+            ext_comp: document.getElementById('ext_comp').value,
+            ext_alt: document.getElementById('ext_alt').value,
+            int_larg: document.getElementById('int_larg').value,
+            int_comp: document.getElementById('int_comp').value,
+            int_alt: document.getElementById('int_alt').value,
+            assoalho: document.getElementById('assoalho').value,
+            tipo_bau: document.getElementById('tipo_bau').value,
+            isolamento: document.getElementById('isolamento').value,
+            maquina: document.getElementById('maquina').value,
+            acoplado: document.getElementById('acoplado').value,
+            tensao: document.getElementById('tensao').value,
+            modelo: document.getElementById('modelo').value
+        };
+
+        try {
+            await fetch(urlScript, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify(dados)
+            });
+            alert("Dados enviados com sucesso!");
+            location.reload(); 
+        } catch (error) {
+            alert("Erro ao enviar. Verifique a internet.");
+            console.error(error);
+            btn.disabled = false;
+            btn.innerText = "Tentar Novamente";
+        }
+    }
+</script>
+
+</body>
+</html>
